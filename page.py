@@ -1,5 +1,5 @@
 import pathlib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from html import escape
 
 from constants import PAGES_PATH
@@ -32,7 +32,7 @@ def read_page(name):
 
 def get_time_metadata(name):
     path = pathlib.Path(PAGES_PATH / name)
-    return datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).strftime(
+    return datetime.fromtimestamp(path.stat().st_mtime, tz=UTC).strftime(
         "%a %Y-%m-%d %H:%M:%S"
     )
 

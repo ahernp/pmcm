@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from constants import MEDIA_ROOT_PATH
 from template import get_template, populate_context
@@ -37,7 +37,7 @@ def view_uploads():
         directory_path = MEDIA_ROOT_PATH / directory
         for file_path in directory_path.iterdir():
             modified_time = datetime.fromtimestamp(
-                file_path.stat().st_mtime, tz=timezone.utc
+                file_path.stat().st_mtime, tz=UTC
             ).isoformat()
             upload_rows += UPLOAD_ROW.format(
                 dir=directory, name=file_path.name, modified_time=modified_time

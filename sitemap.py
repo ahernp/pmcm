@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from constants import PAGES_PATH
 from template import get_template, populate_context
@@ -26,7 +26,7 @@ def site_map():
     sitemap_rows = ""
     for file_path in PAGES_PATH.iterdir():
         modified_time = datetime.fromtimestamp(
-            file_path.stat().st_mtime, tz=timezone.utc
+            file_path.stat().st_mtime, tz=UTC
         ).isoformat()
         sitemap_rows += SITEMAP_ROW.format(
             name=file_path.name, modified_time=modified_time
