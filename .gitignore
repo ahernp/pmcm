@@ -1,6 +1,3 @@
 data
 media
 *.pyc
-tags
-.tags*
-venv

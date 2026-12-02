@@ -94,7 +94,7 @@ def main():
     args = parser.parse_args()
     port = args.port
     with ThreadedTCPServer(("", port), Handler, bind_and_activate=False) as httpd:
-        print("serving at port", port)
+        print(f"http://127.0.0.1:{port}")
         httpd.allow_reuse_address = True
         httpd.server_bind()
         httpd.server_activate()
