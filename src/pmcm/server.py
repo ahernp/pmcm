@@ -4,11 +4,11 @@ import http.server
 import socketserver
 import urllib.parse
 
-from constants import PAGES_URL_ROOT
-from page import edit_page, save_page, view_page
-from search import search
-from sitemap import site_map
-from uploads import file_upload, view_uploads
+from .constants import PAGES_URL_ROOT
+from .page import edit_page, save_page, view_page
+from .search import search
+from .sitemap import site_map
+from .uploads import file_upload, view_uploads
 
 PORT_DEFAULT = 7713
 
@@ -86,7 +86,13 @@ class ThreadedTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     pass
 
 
-def main(port):
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "-p", "--port", help="port to listen on", type=int, default=PORT_DEFAULT
+    )
+    args = parser.parse_args()
+    port = args.port
     with ThreadedTCPServer(("", port), Handler, bind_and_activate=False) as httpd:
         print("serving at port", port)
         httpd.allow_reuse_address = True

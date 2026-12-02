@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
-from constants import PAGES_PATH
-from template import get_template, populate_context
+from .constants import PAGES_PATH
+from .template import get_template, populate_context
 
 SITEMAP_TEMPLATE = """<table>
     <thead>

@@ -2,10 +2,10 @@ import pathlib
 from datetime import UTC, datetime
 from html import escape
 
-from constants import PAGES_PATH
-from history import update_history
-from search import page_cache
-from template import get_template, markdown_to_html, populate_context
+from .constants import PAGES_PATH
+from .history import update_history
+from .search import page_cache
+from .template import get_template, markdown_to_html, populate_context
 
 EDIT_MAINMENU_EXTRA = """<hr>
 <p><a href="/pages/{name}">View</a></p>

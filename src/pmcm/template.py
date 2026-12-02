@@ -2,8 +2,8 @@ import time
 
 import markdown
 
-from constants import PAGES_PATH
-from history import format_history, read_history
+from .constants import PAGES_PATH
+from .history import format_history, read_history
 
 SCRIPT = """<script type="text/javascript">
     $(document).ready(function() {
@@ -13,7 +13,7 @@ SCRIPT = """<script type="text/javascript">
     });
 </script>"""
 
-BASE_TEMPLATE = "template.html"
+BASE_TEMPLATE = "src/pmcm/template.html"
 DELIMITERS_LENGTH = 4
 MARKDOWN_EXTENSIONS = ["extra", "tables", "toc"]
 

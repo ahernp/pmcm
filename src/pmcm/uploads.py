@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
-from constants import MEDIA_ROOT_PATH
-from template import get_template, populate_context
+from .constants import MEDIA_ROOT_PATH
+from .template import get_template, populate_context
 
 UPLOADS_TEMPLATE = """<form action="/uploads/" method="post" enctype="multipart/form-data">
     <label for="content">Upload file:</label>

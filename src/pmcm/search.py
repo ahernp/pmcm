@@ -1,7 +1,7 @@
 import re
 
-from constants import PAGES_PATH
-from template import get_template, populate_context
+from .constants import PAGES_PATH
+from .template import get_template, populate_context
 
 SEARCH_TEMPLATE = """<h1>Search Results</h1>
 <p>Page matches for "{search_term}":</p>

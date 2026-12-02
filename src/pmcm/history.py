@@ -1,4 +1,4 @@
-from constants import HISTORY_FILE_PATH, HISTORY_LENGTH, PAGES_URL_ROOT
+from .constants import HISTORY_FILE_PATH, HISTORY_LENGTH, PAGES_URL_ROOT
 
 
 def format_history(history):
